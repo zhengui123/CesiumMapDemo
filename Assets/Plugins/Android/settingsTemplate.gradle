@@ -1,0 +1,24 @@
+pluginManagement {
+    repositories {
+        **ARTIFACTORYREPOSITORY**
+        // AGP 必须从 google()/mavenCentral() 解析；仅 gradlePluginPortal() 会报 “Plugin not found”
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+include ':launcher', ':unityLibrary'
+**INCLUDES**
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        **ARTIFACTORYREPOSITORY**
+        google()
+        mavenCentral()
+        flatDir {
+            dirs "${project(':unityLibrary').projectDir}/libs"
+        }
+    }
+}
